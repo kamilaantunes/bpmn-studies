@@ -1,0 +1,171 @@
+# 📘 Modelagem de Processos - BPMN
+
+> Revisão dos principais conceitos de processos de negócio e boas práticas de modelagem com a notação BPMN (Business Process Model and Notation).
+
+<hr />
+
+## Negócio
+- Refere-se ao conjuntos de **pessoas**, **processos** e **recursos** que interagem para executar atividades que **entregam valor aos clientes** e **geram retorno às partes interessadas**.
+- O termo "negócio" abrange todos os tipos de organizações - públicas ou privadas, com ou sem fins lucrativos, de qualquer porte e segmento.
+
+<hr />
+
+## Porcesso de Negócio
+- É o trabalho organizdo que entrega valor diretamente aos clientes, ou que apoia e gerencia outros processos.
+- Um processo de negócio pode ser ponta a ponta (end-to-end), interfuncional, transversal às áreas da empresa e pode cruzar fronteiras organizacionais para gerar valor.
+
+<hr />
+
+## Estruturas Organizacionais e de Processo
+1. **Vertical Funcional** - foco em departamentos e hierarquias.
+2. *Funcional com Processos em Segundo Plano** - processos existem, mas não são o foco principal.
+3. **Processual com Funcional em Segundo Plano** - a visão por processos ganha destaque sobre a visão departamental.
+4. **Processos Horizontais (Cross-Functional)** - estrutura orientada a processos ponta a ponta, com foco na entrega de valor.
+
+<hr />
+
+## Hierarquia de Processos de Negócio
+> Cadeia de Valor → Macroprocessos → Processos → Subprocessos → Atividades → Tarefas
+
+<hr />
+
+## Tipos de Processos de Negócio
+1. **Primários (ou de Core Business)**
+    - Processos interfuncionais ponta a ponta que **entregam valor direto ao cliente**.
+    - *Exemplo: Venda de produto, atendimento ao cliente.*
+2. **Secundários (ou de Suporte)**
+    - **Apoiam** os processos ou gerenciais.
+    - *Exemplo: Gestão de RH, suporte técnico, contabilidade.*
+3. **Gerenciais**
+    - **Planejam**, **monitoram** e **controlam** os demais processos.
+    - Incluem atividades de **melhoria contínua**, **monitoramento de desempenho** e **análise de resultados**.
+    - *Exemplo: Gestão de desempenho organizacional, governança de processos (BPM).*
+
+<hr />
+
+## Modelagem de Processos (BPMN)
+- **Mapear e Desenhar**
+    - Capturar, documentar e organizar **processos existentes**, mesmo que nunca tenham sido formalmente descritos.
+- **Modelar e Redesenhar*
+    - Recriar, reinventar ou **otimizar processos existentes**, ou ainda **criar novos processos** alinhados à estratégia da organização.
+
+<hr />
+
+## O que é BPMN?
+- **Business Process Model and Notation (BPMN)** é um *padrão internacional de notação gráfica** criado pelo BPMI (Business Process Management Initiative) e mantido pelo OMG (Object Management Group).
+- O objetivo é fornecer uma linguagem visual padronizada para modelar processos de forma compreensível tanto para analistas de negócio quanto para desenvolvedores.
+
+<hr />
+
+# ⚙️Elementos da BPMN
+
+<hr />
+
+## **Atividades (Tarefas)
+- Chamadas de **Atividades** ou **Tarefas**, representam **ações executáveis** dentro do processo.
+- Uma sequência de atividades compõe o **fluxo de trabalho**.
+- *Símbolo: retângulo com cantos arrendados.*
+> Exemplo: "registrar pedido", "validar pagamento", "enviar e-mail".
+
+<hr />
+
+## **Atividade ou Subprocesso?
+- Se uma **atividade contém outras atividades dentro dela**, então ela é considerada um subprocesso.
+- Caso **não contenha outras atividades**, é tratada como uma atividade simples.
+
+### Tipos de Subprocessos 
+1. **Subprocesso Embutido (Embedded)**
+    - Modelado **dentro do processo principal**, em nível detalhado.
+    - Faz parte do mesmo contexto do processo e **não pode ser reutilizado**.
+    - *Exemplo: dentro do processo de vendas, o subprocesso "analisar crédito".*
+2. **Subprocesso Reutilizável (Reusable / Call Activity)
+    - Pode ser chamado por diferentes processos.
+    - Representa uma **atividade compartilhada** entre vários fluxos.
+    - *Exemplo: subprocesso "emitir nota fiscal", reutilizado em processos de vendas e serviços.
+3. **Subprocesso de Evento (Event Subprocess)
+    - É acionado por um evento específico dentro de um processo.
+    - Pode **interromper** ou **não interromper** o fluxo principal.
+    - *Exemplo: subprocesso "cancelar pedido" acionado quando ocorre o evento "solicitação de cancelamento recebida".*
+
+<hr />
+
+## Gateways
+- Representam **decisões**, **bifurcações** ou **junções** no fluxo do processo.
+- Permitem controlar o **fluxo condicional ou paralelo**.
+- *Símbolo: losango.*
+
+## **Gateway Exclusivo (COR)**
+- Escolhe **apenas um caminho** entre várias opções.
+- Pode ter **condições** ou seguir um **fluxo padrão**.
+- *Símbolo: losango com "X".
+> Exemplo: Se o pagamento for aprovado → Enviar pedido; Se não → Cancelar.
+
+## **Gateway Paralelo (AND)**
+- **Todos os caminhos** são seguidos simultaneamente.
+- Pode ser usado para **dividir ou sincronizar fluxos**.
+- *Símbolo: losango com "+".
+> Exemplo: Processar pagamento **e** gerar nota fiscal em paralelo.
+
+## **Gateway Inclusivo (OR)**
+- Um ou mais caminhos podem ser seguidos, **conforme condições avaliadas**.
+- *Símbolo: losango com "O".*
+> **Diferença principal**: o inclusivo **avalia múltiplas condições** e pode abrir mais de um fluxo simultaneamente.
+
+## **Gateway baseado em Eventos**
+- Controla o fluxo **com base em eventos externos ou mensagens**.
+- Espera que **um dos eventos definidos ocorra** para seguir o processo.
+- *Símbolo: losango com **ícones de eventos internos** (ex: relógio, envelope).*
+
+<hr />
+
+## **Eventos**
+- São ocorrências que influenciam o fluxo do processo.
+- Representados por **círculos**, variando a **espessura da borda** conforme o tipo.
+
+| Tipo de Evento | Descrição | Símbolo|
+| --- | --- | --- |
+| **Início** | Dispara o processo | ⭘ (linha fina) |
+| **Intermediário | Acontece durante o processo | ⭙ (linha dupla) |
+| **Fim** | Encerra o processo | ⭗ (linha grossa) |
+
+- ***Exemplo de nomeação**: sempre usar o **particípio passado**, como "pedido recebido" ou "pagamento confirmado"*-
+> Existem eventos do tipo **catch** (esperam algo) e **throw** (lançam algo).
+
+<hr />
+
+## **Data Objects**
+- Representam dados produzidos, consumidos ou manipulados ao longo do processo.
+- Mostram as entradas e saídas das atividades.
+- *Símbolo: ícone de folha de papel.*
+> Exemplo: documento de pedido, relatório, formulário.
+
+## **Pools e Lanes**
+- Definem **quem faz o quê** no processo.
+- Usados para representar **participantes, departamentos ou sistemas**.
+
+| Elemento | Função |
+| **Pool** | Representa uma organização ou participante principal. |
+| **Lane** | Subdivisão da Pool, representando papéis, cargos ou áreas. |
+
+> Exemplo: Pool "empresa" com Lanes "Financeiro", "Comercial" e "Cliente".
+
+## **Fluxos**
+
+### Fluxo de Sequência (→)
+- Define a **ordem de execução** das atividades dentro do processo.
+- Conecta eventos, atividades e gateways.
+
+### Fluxo de Mensagens (o→)
+- Representa **comunicação entre diferentes participantes** (pools).
+- *Exemplo: envio de mensagem de uma empresa para um cliente*.
+
+### Associação (---→)
+- Conecta **artefatos**, **anotações** ou **dados** às atividades.
+- Mostra **entradas e saídas** de informações sem afetar o fluxo do processo.
+
+<hr />
+
+# Referências
+- OMG BPMN Specification – https://www.omg.org/spec/BPMN
+- BPM CBOK – ABPMP International
+- White, Stephen A. – Introduction to BPMN
